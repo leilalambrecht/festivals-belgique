@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tous les festivals de musique de Belgique">
+  <meta name="theme-color" content="#a60043">
+  <title>Ajouter un festival · Festivals de Belgique</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <a href="index.html" class="logo">
+      <img src="icons/icon-192.png" alt="" width="36" height="36">
+      <span>Festivals<br>de Belgique</span>
+    </a>
+    <nav class="menu">
+      <a href="index.html" >Festivals</a>
+      <a href="explorer.html" >Explorer</a>
+      <a href="formulaire.html" class="menu-ajout" aria-current="page">+ Ajouter</a>
+    </nav>
+  </header>
+
+  <p id="hors-ligne" class="hors-ligne" hidden>Hors ligne : tu vois les dernières données enregistrées.</p>
+
+  <main class="contenu">
+    <!-- Vue « Formulaire » : POST /festivals (ajout) ou PUT /festivals/{id} (modification) -->
+    <a href="index.html" id="lien-retour" class="retour">← Retour</a>
+    <h1 id="titre-formulaire" class="titre-page">Ajouter un festival</h1>
+
+    <form id="formulaire" class="formulaire">
+      <div id="message"></div>
+
+      <label>Nom *
+        <input name="nom" required maxlength="100">
+      </label>
+      <div class="deux-colonnes">
+        <label>Ville *
+          <input name="ville" required maxlength="80">
+        </label>
+        <label>Province *
+          <select name="province" required>
+            <option value="">Choisir…</option>
+            <option>Anvers</option>
+            <option>Brabant flamand</option>
+            <option>Brabant wallon</option>
+            <option>Bruxelles</option>
+            <option>Flandre occidentale</option>
+            <option>Flandre orientale</option>
+            <option>Hainaut</option>
+            <option>Liège</option>
+            <option>Limbourg</option>
+            <option>Luxembourg</option>
+            <option>Namur</option>
+          </select>
+        </label>
+      </div>
+      <label>Genre *
+        <select name="genre_id" id="choix-genre" required>
+          <option value="">Choisir…</option>
+        </select>
+      </label>
+      <div class="deux-colonnes">
+        <label>Mois *
+          <select name="mois" id="choix-mois" required>
+            <option value="">Choisir…</option>
+          </select>
+        </label>
+        <label>Durée (jours) *
+          <input name="duree_jours" type="number" min="1" max="31" required>
+        </label>
+      </div>
+      <label>Année de création
+        <input name="annee_creation" type="number" min="1900" max="2100">
+      </label>
+      <label>Site web
+        <input name="site_web" type="url" placeholder="https://">
+      </label>
+      <label>Description
+        <textarea name="description" rows="4"></textarea>
+      </label>
+      <button type="submit" class="bouton">Enregistrer</button>
+    </form>
+  </main>
+
+  <footer class="pied">Festivals de Belgique · Projet EMMU3 · HEPL 2026-2027</footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/formulaire.js"></script>
+</body>
+</html>

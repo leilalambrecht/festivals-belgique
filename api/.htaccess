@@ -1,0 +1,8 @@
+# Toutes les URLs de l'API sont envoyées vers index.php (Slim)
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
+
+# Interdit d'afficher le contenu des dossiers
+Options -Indexes

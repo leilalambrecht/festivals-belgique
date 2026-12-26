@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Tous les festivals de musique de Belgique">
+  <meta name="theme-color" content="#a60043">
+  <title>Explorer · Festivals de Belgique</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="entete">
+    <a href="index.html" class="logo">
+      <img src="icons/icon-192.png" alt="" width="36" height="36">
+      <span>Festivals<br>de Belgique</span>
+    </a>
+    <nav class="menu">
+      <a href="index.html" >Festivals</a>
+      <a href="explorer.html" aria-current="page">Explorer</a>
+      <a href="formulaire.html" class="menu-ajout" >+ Ajouter</a>
+    </nav>
+  </header>
+
+  <p id="hors-ligne" class="hors-ligne" hidden>Hors ligne : tu vois les dernières données enregistrées.</p>
+
+  <main class="contenu">
+    <!-- Vue « Explorer » : GET /genres et GET /provinces -->
+    <h1 class="titre-page">Explorer</h1>
+
+    <h2 class="sous-titre">Par genre</h2>
+    <div id="genres" class="grille-tuiles"></div>
+
+    <h2 class="sous-titre">Par province</h2>
+    <div id="provinces" class="grille-provinces"></div>
+  </main>
+
+  <footer class="pied">Festivals de Belgique · Projet EMMU3 · HEPL 2026-2027</footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/commun.js"></script>
+  <script src="js/explorer.js"></script>
+</body>
+</html>

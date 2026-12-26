@@ -1,0 +1,325 @@
+/* =====================================================================
+   Festivals de Belgique — feuille de style
+   Deux couleurs : Pistachio Milk (#f4f0a8) et Cherry Punch (#a60043)
+   Mobile d'abord, puis tablette (≥ 700px) et ordinateur (≥ 1024px)
+   ===================================================================== */
+
+/* Polices incluses dans le dossier fonts/ (fonctionnent hors ligne) */
+@font-face {
+  font-family: 'Bowlby One';
+  src: url('../fonts/bowlby-one.woff2') format('woff2');
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../fonts/dm-sans-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../fonts/dm-sans-700.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --pistache: #f4f0a8;
+  --pistache-clair: #fbf9dc;
+  --cerise: #a60043;
+  --cerise-fonce: #7a0031;
+  --blanc: #ffffff;
+  --rayon: 22px;
+  --ombre: 0 6px 0 rgba(122, 0, 49, 0.18);
+  --titre: 'Bowlby One', 'Arial Black', sans-serif;
+  --texte: 'DM Sans', Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--pistache);
+  color: var(--cerise);
+  font-family: var(--texte);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+h1, h2, h3 {
+  font-family: var(--titre);
+  font-weight: 400;
+  text-transform: uppercase;
+  line-height: 1;
+  margin: 0 0 0.5rem;
+}
+
+a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--cerise); outline-offset: 3px; }
+
+/* ---------------- En-tête ---------------- */
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  padding: 0.8rem 16px;
+  background: var(--cerise);
+  color: var(--pistache);
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font-family: var(--titre);
+  text-transform: uppercase;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+.logo img { border-radius: 10px; border: 2px solid var(--pistache); }
+
+.menu { display: flex; gap: 0.3rem; flex-wrap: wrap; }
+.menu a {
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+}
+.menu a:hover { background: var(--cerise-fonce); }
+.menu a[aria-current="page"] { background: var(--pistache); color: var(--cerise); }
+.menu .menu-ajout { border: 2px solid var(--pistache); }
+
+.hors-ligne {
+  margin: 0;
+  padding: 0.6rem 16px;
+  background: var(--cerise-fonce);
+  color: var(--pistache);
+  text-align: center;
+  font-weight: 700;
+}
+
+.contenu {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 16px 3rem;
+}
+
+.pied {
+  text-align: center;
+  font-size: 0.85rem;
+  padding: 1.5rem 16px;
+  border-top: 2px solid var(--cerise);
+}
+
+/* ---------------- Accueil ---------------- */
+.hero {
+  background: var(--cerise);
+  color: var(--pistache);
+  border-radius: var(--rayon);
+  padding: 2rem 1.3rem;
+  margin-bottom: 1.5rem;
+  box-shadow: var(--ombre);
+}
+.hero h1 { font-size: clamp(2rem, 9vw, 4.2rem); }
+.hero p { margin: 0.8rem 0 0; font-size: 1.1rem; }
+
+.filtres {
+  display: grid;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+input, select, textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--cerise);
+  background: var(--pistache-clair);
+  border: 2px solid var(--cerise);
+  border-radius: 14px;
+  padding: 0.7rem 0.9rem;
+}
+input::placeholder { color: rgba(166, 0, 67, 0.55); }
+
+.compteur { font-size: 1.4rem; }
+
+/* ---------------- Cartes festival ---------------- */
+.grille { display: grid; gap: 1rem; }
+
+.carte {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  background: var(--pistache-clair);
+  border: 3px solid var(--cerise);
+  border-radius: var(--rayon);
+  padding: 1.1rem 1.2rem;
+  box-shadow: var(--ombre);
+  transition: transform 0.15s, background 0.15s, color 0.15s;
+}
+.carte:hover {
+  transform: translateY(-3px);
+  background: var(--cerise);
+  color: var(--pistache);
+}
+.carte h3 { font-size: 1.45rem; margin: 0.6rem 4.2rem 0.3rem 0; }
+.carte-lieu { margin: 0; font-weight: 700; }
+.carte-infos { margin: 0.4rem 0 0; font-size: 0.9rem; }
+
+/* Pastille ronde avec le mois, en haut à droite */
+.carte-mois {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 3.6rem;
+  height: 3.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--cerise);
+  color: var(--pistache);
+  font-family: var(--titre);
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  transform: rotate(-8deg);
+}
+.carte:hover .carte-mois { background: var(--pistache); color: var(--cerise); }
+
+.etiquette {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  padding: 0.1rem 0.6rem;
+  text-decoration: none;
+}
+.etiquette-claire { color: var(--pistache); }
+
+/* ---------------- Boutons ---------------- */
+.bouton {
+  display: inline-block;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--cerise);
+  color: var(--pistache);
+  border: 2px solid var(--cerise);
+  border-radius: 999px;
+  padding: 0.7rem 1.4rem;
+}
+.bouton:hover { background: var(--cerise-fonce); }
+.bouton:disabled { opacity: 0.6; cursor: wait; }
+.bouton-contour { background: transparent; color: var(--cerise); }
+.bouton-contour:hover { background: var(--cerise); color: var(--pistache); }
+
+/* ---------------- Fiche festival / en-tête de genre ---------------- */
+.retour { display: inline-block; font-weight: 700; margin-bottom: 1rem; }
+
+.bloc-cerise {
+  background: var(--cerise);
+  color: var(--pistache);
+  border-radius: var(--rayon);
+  padding: 1.8rem 1.3rem;
+  margin-bottom: 1.2rem;
+  box-shadow: var(--ombre);
+}
+.bloc-cerise h1 { font-size: clamp(2rem, 9vw, 4rem); margin-top: 0.8rem; }
+.bloc-lieu { margin: 0.5rem 0 0; font-size: 1.1rem; font-weight: 700; }
+
+.infos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.7rem;
+  margin: 0 0 1.2rem;
+}
+.infos div {
+  background: var(--pistache-clair);
+  border: 2px solid var(--cerise);
+  border-radius: 16px;
+  padding: 0.8rem 1rem;
+}
+.infos dt { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
+.infos dd { margin: 0.2rem 0 0; font-family: var(--titre); font-size: 1.2rem; text-transform: uppercase; }
+
+.description { font-size: 1.1rem; max-width: 65ch; }
+.lien { font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1.5rem 0 1rem; }
+
+/* ---------------- Explorer ---------------- */
+.titre-page { font-size: clamp(2rem, 8vw, 3.2rem); }
+.sous-titre { font-size: 1.3rem; margin-top: 2rem; }
+
+.grille-tuiles { display: grid; gap: 1rem; }
+.tuile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  text-decoration: none;
+  background: var(--cerise);
+  color: var(--pistache);
+  border-radius: var(--rayon);
+  padding: 1.2rem;
+  box-shadow: var(--ombre);
+  transition: transform 0.15s;
+}
+.tuile:hover { transform: rotate(-1deg) scale(1.02); }
+.tuile strong { font-family: var(--titre); font-weight: 400; text-transform: uppercase; font-size: 1.3rem; line-height: 1.05; }
+.tuile-nombre { margin-top: auto; font-weight: 700; }
+
+.grille-provinces { display: grid; gap: 0.6rem; }
+.province {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-decoration: none;
+  font-weight: 700;
+  background: var(--pistache-clair);
+  border: 2px solid var(--cerise);
+  border-radius: 14px;
+  padding: 0.7rem 1rem;
+}
+.province strong { font-family: var(--titre); font-weight: 400; font-size: 1.3rem; }
+.province:hover { background: var(--cerise); color: var(--pistache); }
+
+/* ---------------- Formulaire ---------------- */
+.formulaire { display: grid; gap: 1rem; max-width: 640px; }
+.formulaire label { display: grid; gap: 0.3rem; font-weight: 700; }
+.deux-colonnes { display: grid; gap: 1rem; }
+.formulaire .bouton { justify-self: start; }
+
+/* ---------------- Messages ---------------- */
+.etat { text-align: center; font-weight: 700; padding: 2rem 0; }
+.erreur {
+  background: var(--cerise);
+  color: var(--pistache);
+  border-radius: 16px;
+  padding: 1rem 1.2rem;
+}
+.erreur ul { margin: 0.5rem 0 0; padding-left: 1.2rem; }
+
+/* ---------------- Tablette ---------------- */
+@media (min-width: 700px) {
+  .filtres { grid-template-columns: 2fr 1fr 1fr auto; }
+  .grille { grid-template-columns: repeat(2, 1fr); }
+  .grille-tuiles { grid-template-columns: repeat(2, 1fr); }
+  .grille-provinces { grid-template-columns: repeat(2, 1fr); }
+  .infos { grid-template-columns: repeat(4, 1fr); }
+  .deux-colonnes { grid-template-columns: 1fr 1fr; }
+  .hero, .bloc-cerise { padding: 2.5rem 2rem; }
+}
+
+/* ---------------- Ordinateur ---------------- */
+@media (min-width: 1024px) {
+  .entete { padding: 1rem 32px; }
+  .contenu { padding: 2rem 32px 4rem; }
+  .grille { grid-template-columns: repeat(3, 1fr); }
+  .grille-tuiles { grid-template-columns: repeat(4, 1fr); }
+  .grille-provinces { grid-template-columns: repeat(3, 1fr); }
+}

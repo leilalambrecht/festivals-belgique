@@ -1,0 +1,4 @@
+Polices incluses localement (pour fonctionner hors ligne) :
+- Bowlby One (titres) — SIL Open Font License 1.1
+- DM Sans (texte) — SIL Open Font License 1.1
+Source : Google Fonts / Fontsource. Usage libre, y compris dans un projet scolaire.
